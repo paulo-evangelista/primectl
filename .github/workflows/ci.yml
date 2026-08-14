@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.25.x'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Check formatting
+        run: test -z "$(gofmt -l $(find . -name '*.go' -not -path './dist/*'))"
+      - name: Vet
+        run: go vet ./...
+      - name: Race tests
+        run: go test -race ./...
+      - name: Cross-build release binaries
+        run: ./scripts/build-release.sh
+      - name: Pack and install npm packages
+        run: ./scripts/npm-smoke.sh

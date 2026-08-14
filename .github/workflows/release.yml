@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.25.x'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify npm trusted-publishing requirement
+        run: node -e 'const [major, minor, patch] = process.argv[1].split(".").map(Number); if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) process.exit(1)' "$(npm --version)"
+      - name: Verify tag matches package version
+        run: test "${GITHUB_REF_NAME#v}" = "$(node -p \"require('./npm/primectl/package.json').version\")"
+      - name: Build release artifacts
+        run: VERSION="$GITHUB_REF_NAME" ./scripts/build-release.sh
+      - name: Pack and smoke-test npm packages
+        run: ./scripts/npm-smoke.sh
+      - name: Publish macOS arm64 package
+        run: npm publish ./dist/npm/darwin-arm64 --provenance --access public
+      - name: Publish macOS x64 package
+        run: npm publish ./dist/npm/darwin-x64 --provenance --access public
+      - name: Publish Linux arm64 package
+        run: npm publish ./dist/npm/linux-arm64 --provenance --access public
+      - name: Publish Linux x64 package
+        run: npm publish ./dist/npm/linux-x64 --provenance --access public
+      - name: Publish launcher after platform packages
+        run: npm publish ./dist/npm/primectl --provenance --access public
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/release/*.tar.gz
+            dist/release/SHA256SUMS

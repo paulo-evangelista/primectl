@@ -1,0 +1,29 @@
+{
+  "name": "primectl",
+  "version": "0.1.0",
+  "description": "Read-only Prime Agent RLM hierarchy observer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paulo-evangelista/primectl"
+  },
+  "bugs": "https://github.com/paulo-evangelista/primectl/issues",
+  "homepage": "https://github.com/paulo-evangelista/primectl#readme",
+  "bin": {
+    "primectl": "bin/primectl.js"
+  },
+  "files": [
+    "bin/primectl.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "optionalDependencies": {
+    "@primectl/darwin-arm64": "0.1.0",
+    "@primectl/darwin-x64": "0.1.0",
+    "@primectl/linux-arm64": "0.1.0",
+    "@primectl/linux-x64": "0.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

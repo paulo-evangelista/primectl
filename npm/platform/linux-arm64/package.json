@@ -1,0 +1,13 @@
+{
+  "name": "@primectl/linux-arm64",
+  "version": "0.1.0",
+  "description": "primectl native binary for Linux arm64",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paulo-evangelista/primectl"
+  },
+  "os": ["linux"],
+  "cpu": ["arm64"],
+  "files": ["bin/primectl", "README.md", "LICENSE"]
+}

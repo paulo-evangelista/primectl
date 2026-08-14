@@ -1,0 +1,19 @@
+# Build and test output
+/primectl
+/*.test
+*.out
+coverage.*
+/dist/
+/npm/.staging/
+
+# Local agent orchestration
+/.agents/
+
+# Local diagnostics
+*.log
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,13 @@
+{
+  "name": "@primectl/darwin-arm64",
+  "version": "0.1.0",
+  "description": "primectl native binary for macOS arm64",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paulo-evangelista/primectl"
+  },
+  "os": ["darwin"],
+  "cpu": ["arm64"],
+  "files": ["bin/primectl", "README.md", "LICENSE"]
+}
